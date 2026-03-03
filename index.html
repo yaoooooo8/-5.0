@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>财运能量检测 | 家居风水布局提升财运</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/v4-shims.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        secondary: '#8B7D6B',
+                        accent: '#F4E4BC',
+                        dark: '#2C2C2C',
+                        light: '#FDF5E6'
+                    },
+                    fontFamily: {
+                        'chinese': ['PingFang SC', 'Microsoft YaHei', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .gradient-bg {
+                background: linear-gradient(135deg, #FDF5E6 0%, #F4E4BC 50%, #D4AF37 100%);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .animate-float {
+                animation: float 3s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+        }
+    </style>
+</head>
+<body class="font-chinese bg-gradient-to-br from-light via-accent to-primary/20 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center animate-pulse-slow">
+                        <i class="fas fa-coins text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-dark">财运能量检测</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#test" class="text-dark hover:text-primary transition-colors duration-300">开始测试</a>
+                    <a href="#analysis" class="text-dark hover:text-primary transition-colors duration-300">能量分析</a>
+                    <a href="#solution" class="text-dark hover:text-primary transition-colors duration-300">开运方案</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="relative py-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/20"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-float mb-8">
+                <i class="fas fa-fortune-cookie text-6xl text-primary mb-4"></i>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-dark mb-6 text-shadow">
+                你的财运能量正在流失吗？
+            </h1>
+            <p class="text-xl md:text-2xl text-secondary mb-8 max-w-3xl mx-auto">
+                91%的年轻人都在经历的财运困境：努力工作却存不下钱、投资总是亏损、机会总是擦肩而过...
+                <br>
+                <span class="text-primary font-semibold">你的家居布局可能正在悄悄偷走你的财运！</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="startTest()" class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-bullseye mr-2"></i>立即检测财运能量
+                </button>
+                <div class="text-secondary">
+                    <i class="fas fa-shield-alt mr-2"></i>3分钟专业检测 · 100%隐私保护
+                </div>
+            </div>
+            
+            <!-- 痛点展示 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 card-shadow hover:shadow-2xl transition-all duration-300">
+                    <i class="fas fa-money-bill-wave text-3xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold text-dark mb-2">留不住钱</h3>
+                    <p class="text-secondary">工资到账就花光，永远存不下钱，感觉钱像长了翅膀一样飞走</p>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 card-shadow hover:shadow-2xl transition-all duration-300">
+                    <i class="fas fa-briefcase text-3xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold text-dark mb-2">事业不顺</h3>
+                    <p class="text-secondary">升职加薪总是轮不到自己，工作努力却得不到认可</p>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 card-shadow hover:shadow-2xl transition-all duration-300">
+                    <i class="fas fa-times-circle text-3xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold text-dark mb-2">机会流失</h3>
+                    <p class="text-secondary">好的项目总是错过，投资理财总是亏损，财运越来越差</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 测试区域 -->
+    <section id="test" class="py-16 bg-white/50 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">财运能量检测</h2>
+                <p class="text-secondary text-lg">通过12个问题，精准分析你的家居财运能量状态</p>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 card-shadow">
+                <form id="fortuneTest" class="space-y-6">
+                    <!-- 问题1 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">1</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家大门的朝向是？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q1" value="1" class="mr-3 text-primary">
+                                <span>朝南（阳光充足）</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q1" value="2" class="mr-3 text-primary">
+                                <span>朝北（阴凉通风）</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q1" value="3" class="mr-3 text-primary">
+                                <span>朝东（清晨阳光）</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q1" value="4" class="mr-3 text-primary">
+                                <span>朝西（午后阳光）</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题2 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">2</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家客厅的明财位（大门对角线）目前是什么状态？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q2" value="1" class="mr-3 text-primary">
+                                <span>整洁明亮，摆放了招财摆件</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q2" value="2" class="mr-3 text-primary">
+                                <span>比较整洁，没有特别布置</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q2" value="3" class="mr-3 text-primary">
+                                <span>堆放了杂物，比较杂乱</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q2" value="4" class="mr-3 text-primary">
+                                <span>放置了大型家具或电器</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题3 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">3</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家中是否有养鱼？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q3" value="1" class="mr-3 text-primary">
+                                <span>有，养了6条或8条金色/红色的鱼</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q3" value="2" class="mr-3 text-primary">
+                                <span>有，养了其他数量或颜色的鱼</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q3" value="3" class="mr-3 text-primary">
+                                <span>没有，但考虑过养鱼</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q3" value="4" class="mr-3 text-primary">
+                                <span>没有，也不打算养鱼</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题4 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">4</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家卧室的床头朝向是？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q4" value="1" class="mr-3 text-primary">
+                                <span>朝南或朝北</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q4" value="2" class="mr-3 text-primary">
+                                <span>朝东</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q4" value="3" class="mr-3 text-primary">
+                                <span>朝西</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q4" value="4" class="mr-3 text-primary">
+                                <span>朝向不固定或床头靠窗</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题5 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">5</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家中是否摆放了招财植物？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q5" value="1" class="mr-3 text-primary">
+                                <span>有，摆放了发财树、富贵竹等圆润叶片的植物</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q5" value="2" class="mr-3 text-primary">
+                                <span>有，摆放了仙人掌、玫瑰等带刺的植物</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q5" value="3" class="mr-3 text-primary">
+                                <span>有，但植物经常枯萎</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q5" value="4" class="mr-3 text-primary">
+                                <span>没有摆放植物</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题6 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">6</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家的厨房位置在房屋的哪个方位？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q6" value="1" class="mr-3 text-primary">
+                                <span>东方或东南方</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q6" value="2" class="mr-3 text-primary">
+                                <span>南方或北方</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q6" value="3" class="mr-3 text-primary">
+                                <span>西方或西北方</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q6" value="4" class="mr-3 text-primary">
+                                <span>中央位置</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题7 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">7</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家中的镜子是否正对大门或床头？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q7" value="1" class="mr-3 text-primary">
+                                <span>没有，镜子位置都很合理</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q7" value="2" class="mr-3 text-primary">
+                                <span>镜子正对大门</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q7" value="3" class="mr-3 text-primary">
+                                <span>镜子正对床头</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q7" value="4" class="mr-3 text-primary">
+                                <span>镜子既正对大门又正对床头</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题8 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">8</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家的卫生间是否位于房屋的正中央？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q8" value="1" class="mr-3 text-primary">
+                                <span>不在中央，位置合理</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q8" value="2" class="mr-3 text-primary">
+                                <span>在中央，但有进行化解</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q8" value="3" class="mr-3 text-primary">
+                                <span>在中央，没有进行化解</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q8" value="4" class="mr-3 text-primary">
+                                <span>不确定位置</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题9 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">9</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家中是否摆放了水晶或宝石类摆件？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q9" value="1" class="mr-3 text-primary">
+                                <span>有，摆放了黄水晶、紫水晶等招财水晶</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q9" value="2" class="mr-3 text-primary">
+                                <span>有，但摆放的是其他类型的水晶</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q9" value="3" class="mr-3 text-primary">
+                                <span>没有，但考虑购买</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q9" value="4" class="mr-3 text-primary">
+                                <span>没有，也不打算购买</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题10 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">10</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家的阳台是否经常晾晒衣物？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q10" value="1" class="mr-3 text-primary">
+                                <span>很少晾晒，阳台保持整洁</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q10" value="2" class="mr-3 text-primary">
+                                <span>偶尔晾晒，晾晒后及时收起</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q10" value="3" class="mr-3 text-primary">
+                                <span>经常晾晒，衣物长时间挂在阳台</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q10" value="4" class="mr-3 text-primary">
+                                <span>阳台被用作储物间</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题11 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">11</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你家中的灯光是否充足？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q11" value="1" class="mr-3 text-primary">
+                                <span>非常明亮，每个房间都有充足的照明</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q11" value="2" class="mr-3 text-primary">
+                                <span>比较明亮，主要房间照明充足</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q11" value="3" class="mr-3 text-primary">
+                                <span>有些昏暗，部分房间照明不足</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q11" value="4" class="mr-3 text-primary">
+                                <span>很暗，很多地方都没有照明</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题12 -->
+                    <div class="question">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">12</div>
+                            <h3 class="text-xl font-semibold text-dark ml-3">你是否经常在家中烧香或使用香薰？</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q12" value="1" class="mr-3 text-primary">
+                                <span>经常使用檀香、沉香等天然香料</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q12" value="2" class="mr-3 text-primary">
+                                <span>偶尔使用香薰或精油</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q12" value="3" class="mr-3 text-primary">
+                                <span>很少使用，只有特殊场合才用</span>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl hover:border-primary transition-colors duration-300 cursor-pointer">
+                                <input type="radio" name="q12" value="4" class="mr-3 text-primary">
+                                <span>从不使用</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-12 py-4 rounded-full text-xl font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-calculator mr-2"></i>生成财运分析报告
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分析结果区域 -->
+    <section id="analysis" class="py-16 bg-gradient-to-r from-primary/10 to-accent/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">财运能量分析</h2>
+                <p class="text-secondary text-lg">根据你的回答，我们将为你生成个性化的财运能量报告</p>
+            </div>
+
+            <div id="resultContainer" class="hidden">
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 card-shadow">
+                    <div class="text-center mb-8">
+                        <div id="scoreCircle" class="w-32 h-32 mx-auto relative">
+                            <svg class="w-32 h-32 transform -rotate-90">
+                                <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                                <circle id="scoreArc" cx="64" cy="64" r="56" stroke="#D4AF37" stroke-width="8" fill="none" 
+                                        stroke-dasharray="351.86" stroke-dashoffset="351.86" transition="stroke-dashoffset 1s ease-in-out"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span id="scoreText" class="text-3xl font-bold text-primary">0</span>
+                                <span class="text-lg text-secondary ml-1">分</span>
+                            </div>
+                        </div>
+                        <h3 id="scoreTitle" class="text-2xl font-bold text-dark mt-4">财运能量评级</h3>
+                        <p id="scoreDescription" class="text-secondary mt-2"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                        <div class="text-center p-6 bg-accent/30 rounded-2xl">
+                            <i class="fas fa-home text-3xl text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-dark mb-2">家居布局</h4>
+                            <p id="homeScore" class="text-primary font-bold text-xl">0分</p>
+                        </div>
+                        <div class="text-center p-6 bg-accent/30 rounded-2xl">
+                            <i class="fas fa-seedling text-3xl text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-dark mb-2">能量激活</h4>
+                            <p id="energyScore" class="text-primary font-bold text-xl">0分</p>
+                        </div>
+                        <div class="text-center p-6 bg-accent/30 rounded-2xl">
+                            <i class="fas fa-shield-alt text-3xl text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-dark mb-2">煞气化解</h4>
+                            <p id="protectionScore" class="text-primary font-bold text-xl">0分</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h4 class="text-xl font-bold text-dark mb-4">详细分析</h4>
+                        <div id="detailedAnalysis" class="space-y-4">
+                            <!-- 详细分析内容将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 解决方案区域 -->
+    <section id="solution" class="py-16 bg-white/70 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">专属开运方案</h2>
+                <p class="text-secondary text-lg">根据你的财运能量分析，为你定制专属的家居开运布局方案</p>
+            </div>
+
+            <div id="solutionsContainer" class="hidden space-y-8">
+                <!-- 明财位布局方案 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 card-shadow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">明财位精准布局</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-dark mb-3">定位方法</h4>
+                            <ul class="space-y-2 text-secondary">
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>站在客厅门口，面向客厅内部</li>
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>大门在左侧：财位在右侧对角线顶端</li>
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>大门在右侧：财位在左侧对角线顶端</li>
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>大门在中间：财位为左右两侧对角线区域</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-dark mb-3">布局要点</h4>
+                            <ul class="space-y-2 text-secondary">
+                                <li class="flex items-center"><i class="fas fa-lightbulb text-primary mr-2"></i>保持整洁明亮，避免杂物堆积</li>
+                                <li class="flex items-center"><i class="fas fa-lightbulb text-primary mr-2"></i>摆放黄水晶球或聚宝盆</li>
+                                <li class="flex items-center"><i class="fas fa-lightbulb text-primary mr-2"></i>放置发财树、金钱树等圆润叶片植物</li>
+                                <li class="flex items-center"><i class="fas fa-lightbulb text-primary mr-2"></i>安装暖光射灯增强财气汇聚</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026年流年财位布局 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 card-shadow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-calendar text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">2026年流年财位布局</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center p-6 bg-accent/30 rounded-2xl">
+                            <i class="fas fa-sun text-3xl text-primary mb-3"></i>
+                            <h4 class="text-lg font-bold text-dark mb-2">正东方</h4>
+                            <p class="text-secondary text-sm">流年大财位，提升投资运与工作财运</p>
+                            <div class="mt-3 text-xs text-primary">
+                                <i class="fas fa-star mr-1"></i>摆放黄水晶或聚宝盆
+                            </div>
+                        </div>
+                        <div class="text-center p-6 bg-accent/30 rounded-2xl">
+                            <i class="fas fa-moon text-3xl text-primary mb-3"></i>
+                            <h4 class="text-lg font-bold text-dark mb-2">西南方</h4>
+                            <p class="text-secondary text-sm">偏财位，适合偏财和意外之财</p>
+                            <div class="mt-3 text-xs text-primary">
+                                <i class="fas fa-star mr-1"></i>放置貔貅或金蟾摆件
+                            </div>
+                        </div>
+                        <div class="text-center p-6 bg-accent/30 rounded-2xl">
+                            <i class="fas fa-star text-3xl text-primary mb-3"></i>
+                            <h4 class="text-lg font-bold text-dark mb-2">正北方</h4>
+                            <p class="text-secondary text-sm">事业财位，助力事业发展和升职加薪</p>
+                            <div class="mt-3 text-xs text-primary">
+                                <i class="fas fa-star mr-1"></i>摆放文昌塔或富贵竹
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 开运物品推荐 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 card-shadow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-gift text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">开运物品推荐</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center p-4 border border-gray-200 rounded-xl hover:border-primary transition-colors duration-300">
+                            <i class="fas fa-gem text-3xl text-primary mb-3"></i>
+                            <h4 class="font-bold text-dark mb-2">黄水晶球</h4>
+                            <p class="text-secondary text-sm">聚财招财，增强财运能量</p>
+                        </div>
+                        <div class="text-center p-4 border border-gray-200 rounded-xl hover:border-primary transition-colors duration-300">
+                            <i class="fas fa-frog text-3xl text-primary mb-3"></i>
+                            <h4 class="font-bold text-dark mb-2">三足金蟾</h4>
+                            <p class="text-secondary text-sm">吸财守财，寓意财源广进</p>
+                        </div>
+                        <div class="text-center p-4 border border-gray-200 rounded-xl hover:border-primary transition-colors duration-300">
+                            <i class="fas fa-dragon text-3xl text-primary mb-3"></i>
+                            <h4 class="font-bold text-dark mb-2">貔貅摆件</h4>
+                            <p class="text-secondary text-sm">招财辟邪，守护财富安全</p>
+                        </div>
+                        <div class="text-center p-4 border border-gray-200 rounded-xl hover:border-primary transition-colors duration-300">
+                            <i class="fas fa-seedling text-3xl text-primary mb-3"></i>
+                            <h4 class="font-bold text-dark mb-2">发财树</h4>
+                            <p class="text-secondary text-sm">生机盎然，催动财运旺盛</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 每日开运小贴士 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 card-shadow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-lightbulb text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">每日开运小贴士</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-dark mb-3">早上开运</h4>
+                            <ul class="space-y-2 text-secondary">
+                                <li class="flex items-center"><i class="fas fa-sun text-primary mr-2"></i>起床后打开窗户，让新鲜空气进入</li>
+                                <li class="flex items-center"><i class="fas fa-sun text-primary mr-2"></i>在门口摆放的招财摆件前默念财运咒语</li>
+                                <li class="flex items-center"><i class="fas fa-sun text-primary mr-2"></i>用清水洗手，寓意洗去晦气，迎接好运</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-dark mb-3">晚上开运</h4>
+                            <ul class="space-y-2 text-secondary">
+                                <li class="flex items-center"><i class="fas fa-moon text-primary mr-2"></i>关闭不必要的电器，保持财位安静</li>
+                                <li class="flex items-center"><i class="fas fa-moon text-primary mr-2"></i>在财位点一盏小夜灯，保持财气流通</li>
+                                <li class="flex items-center"><i class="fas fa-moon text-primary mr-2"></i>整理钱包，将钞票按顺序摆放整齐</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部行动召唤 -->
+    <section class="py-16 gradient-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-dark mb-6">
+                立即开始你的财运提升之旅
+            </h2>
+            <p class="text-secondary text-lg mb-8">
+                科学的玄学布局，让你的财运能量得到最大化提升
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="startTest()" class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-rocket mr-2"></i>重新测试财运能量
+                </button>
+                <button onclick="shareToXiaohongshu()" class="bg-white hover:bg-gray-100 text-dark px-8 py-4 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-share-alt mr-2"></i>分享到小红书
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-coins text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">财运能量检测</span>
+                    </div>
+                    <p class="text-gray-400">
+                        专业的家居财运分析平台，结合传统风水学与现代生活方式，为你提供科学的财运提升方案。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#test" class="hover:text-primary transition-colors duration-300">财运测试</a></li>
+                        <li><a href="#analysis" class="hover:text-primary transition-colors duration-300">能量分析</a></li>
+                        <li><a href="#solution" class="hover:text-primary transition-colors duration-300">开运方案</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i>contact@caiyun.com</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i>400-888-8888</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i>北京市朝阳区</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 财运能量检测平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 测试逻辑
+        function calculateScore() {
+            const form = document.getElementById('fortuneTest');
+            const formData = new FormData(form);
+            
+            let totalScore = 0;
+            let homeScore = 0;
+            let energyScore = 0;
+            let protectionScore = 0;
+            
+            // 计算各部分得分
+            const answers = {
+                q1: parseInt(formData.get('q1')),
+                q2: parseInt(formData.get('q2')),
+                q3: parseInt(formData.get('q3')),
+                q4: parseInt(formData.get('q4')),
+                q5: parseInt(formData.get('q5')),
+                q6: parseInt(formData.get('q6')),
+                q7: parseInt(formData.get('q7')),
+                q8: parseInt(formData.get('q8')),
+                q9: parseInt(formData.get('q9')),
+                q10: parseInt(formData.get('q10')),
+                q11: parseInt(formData.get('q11')),
+                q12: parseInt(formData.get('q12'))
+            };
+            
+            // 家居布局得分 (问题1,2,4,6,8,10)
+            homeScore = (7 - answers.q1) + (7 - answers.q2) + (7 - answers.q4) + (7 - answers.q6) + (7 - answers.q8) + (7 - answers.q10);
+            homeScore = Math.round((homeScore / 36) * 100);
+            
+            // 能量激活得分 (问题3,5,9,11,12)
+            energyScore = (7 - answers.q3) + (7 - answers.q5) + (7 - answers.q9) + (7 - answers.q11) + (7 - answers.q12);
+            energyScore = Math.round((energyScore / 25) * 100);
+            
+            // 煞气化解得分 (问题7)
+            protectionScore = (7 - answers.q7) * 14;
+            
+            // 总分
+            totalScore = Math.round((homeScore + energyScore + protectionScore) / 3);
+            
+            return {
+                totalScore,
+                homeScore,
+                energyScore,
+                protectionScore,
+                answers
+            };
+        }
+        
+        function generateAnalysis(scoreData) {
+            const { totalScore, homeScore, energyScore, protectionScore, answers } = scoreData;
+            const analysis = [];
+            
+            // 总体评价
+            if (totalScore >= 80) {
+                analysis.push({
+                    title: "财运能量旺盛",
+                    description: "你的家居布局非常合理，财运能量充足，财富运势良好。继续保持当前的布局，财运会持续提升。",
+                    icon: "fas fa-star",
+                    color: "text-green-500"
+                });
+            } else if (totalScore >= 60) {
+                analysis.push({
+                    title: "财运能量一般",
+                    description: "你的家居布局基本合理，但还有一些地方需要调整。通过适当的布局优化，可以有效提升财运能量。",
+                    icon: "fas fa-exclamation-triangle",
+                    color: "text-yellow-500"
+                });
+            } else {
+                analysis.push({
+                    title: "财运能量不足",
+                    description: "你的家居布局存在较多问题，财运能量流失严重。需要立即进行布局调整，否则财运会持续下滑。",
+                    icon: "fas fa-times-circle",
+                    color: "text-red-500"
+                });
+            }
+            
+            // 具体问题分析
+            if (homeScore < 60) {
+                analysis.push({
+                    title: "家居布局问题",
+                    description: "你的家居布局存在明显问题，特别是财位的布置不合理，导致财气无法汇聚。需要重新规划家居布局。",
+                    icon: "fas fa-home",
+                    color: "text-orange-500"
+                });
+            }
+            
+            if (energyScore < 60) {
+                analysis.push({
+                    title: "能量激活不足",
+                    description: "家中缺乏足够的能量激活元素，财运能量无法得到有效提升。需要增加一些招财摆件和绿植。",
+                    icon: "fas fa-seedling",
+                    color: "text-blue-500"
+                });
+            }
+            
+            if (protectionScore < 60) {
+                analysis.push({
+                    title: "煞气较重",
+                    description: "家中存在较多煞气，影响了财运能量的正常流动。需要进行煞气化解，改善家居环境。",
+                    icon: "fas fa-shield-alt",
+                    color: "text-purple-500"
+                });
+            }
+            
+            return analysis;
+        }
+        
+        function displayResults(scoreData) {
+            const { totalScore, homeScore, energyScore, protectionScore } = scoreData;
+            const analysis = generateAnalysis(scoreData);
+            
+            // 显示结果容器
+            document.getElementById('resultContainer').classList.remove('hidden');
+            document.getElementById('solutionsContainer').classList.remove('hidden');
+            
+            // 更新分数显示
+            document.getElementById('scoreText').textContent = totalScore;
+            document.getElementById('homeScore').textContent = homeScore + '分';
+            document.getElementById('energyScore').textContent = energyScore + '分';
+            document.getElementById('protectionScore').textContent = protectionScore + '分';
+            
+            // 更新分数圆环
+            const circumference = 2 * Math.PI * 56;
+            const offset = circumference - (totalScore / 100) * circumference;
+            document.getElementById('scoreArc').style.strokeDashoffset = offset;
+            
+            // 更新分数标题和描述
+            let scoreTitle, scoreDescription;
+            if (totalScore >= 80) {
+                scoreTitle = "财运能量旺盛";
+                scoreDescription = "你的财运能量非常充足，财富运势良好，只要保持当前状态，财运会持续提升。";
+            } else if (totalScore >= 60) {
+                scoreTitle = "财运能量一般";
+                scoreDescription = "你的财运能量基本正常，但还有提升空间，通过适当调整可以获得更好的财运。";
+            } else {
+                scoreTitle = "财运能量不足";
+                scoreDescription = "你的财运能量严重不足，需要立即进行布局调整，否则会影响财富积累。";
+            }
+            
+            document.getElementById('scoreTitle').textContent = scoreTitle;
+            document.getElementById('scoreDescription').textContent = scoreDescription;
+            
+            // 生成详细分析
+            const detailedAnalysisContainer = document.getElementById('detailedAnalysis');
+            detailedAnalysisContainer.innerHTML = '';
+            
+            analysis.forEach(item => {
+                const analysisItem = document.createElement('div');
+                analysisItem.className = 'flex items-start p-4 bg-accent/20 rounded-xl';
+                analysisItem.innerHTML = `
+                    <i class="${item.icon} ${item.color} text-xl mr-4 mt-1"></i>
+                    <div>
+                        <h5 class="font-bold text-dark mb-1">${item.title}</h5>
+                        <p class="text-secondary">${item.description}</p>
+                    </div>
+                `;
+                detailedAnalysisContainer.appendChild(analysisItem);
+            });
+            
+            // 滚动到结果区域
+            document.getElementById('analysis').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function startTest() {
+            document.getElementById('test').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function shareToXiaohongshu() {
+            // 模拟分享到小红书
+            alert('已生成小红书分享文案：\n\n"今天测试了财运能量，发现我的家居布局居然这么多问题！\n\n通过专业的财运检测，我找到了提升财运的方法，现在分享给大家～\n\n#财运提升 #家居风水 #玄学开运 #年轻人搞钱玄学"');
+        }
+        
+        // 表单提交处理
+        document.getElementById('fortuneTest').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 检查是否所有问题都已回答
+            const requiredQuestions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12'];
+            let allAnswered = true;
+            
+            requiredQuestions.forEach(question => {
+                if (!document.querySelector(`input[name="${question}"]:checked`)) {
+                    allAnswered = false;
+                }
+            });
+            
+            if (!allAnswered) {
+                alert('请完成所有问题的回答后再生成报告！');
+                return;
+            }
+            
+            // 计算得分并显示结果
+            const scoreData = calculateScore();
+            displayResults(scoreData);
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // 页面加载完成后的动画
+        window.addEventListener('load', function() {
+            // 添加淡入动画
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in-out';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
